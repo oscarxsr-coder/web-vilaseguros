@@ -54,12 +54,13 @@
 
         .form-input {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             outline: none;
             transition: border-color 0.3s ease;
+            font-size: 0.9rem;
         }
 
         .form-input:focus {
@@ -83,10 +84,23 @@
             background: white;
             padding: 30px;
             border-radius: 15px;
-            max-width: 500px;
-            width: 90%;
+            max-width: 600px;
+            width: 95%;
             max-height: 90vh;
             overflow-y: auto;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #475569;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ef4444;
         }
     </style>
 </head>
@@ -129,8 +143,8 @@
                     Mediadores de confianza en Rubí y Barcelona. Ofrecemos asesoramiento personalizado para que pagues solo por lo que realmente necesitas.
                 </p>
                 <div class="flex space-x-4">
-                    <button onclick="openModal('general')" class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition">
-                        Calcular Precio
+                    <button onclick="openModal('auto')" class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition">
+                        Calcular Coche
                     </button>
                     <a href="tel:936997833" class="border border-white border-opacity-30 px-8 py-3 rounded-full font-bold hover:bg-white hover:bg-opacity-10 transition">
                         <i class="fas fa-phone mr-2"></i> 936 997 833
@@ -310,35 +324,43 @@
             <form id="insuranceForm" class="space-y-4">
                 <input type="hidden" id="insuranceType" name="type" value="general">
                 
-                <div>
-                    <label class="block text-sm font-semibold mb-1">Nombre Completo</label>
-                    <input type="text" placeholder="Ej: Juan Pérez" class="form-input" required>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4">
+                <div id="baseFields">
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Teléfono</label>
-                        <input type="tel" placeholder="600 000 000" class="form-input" required>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Email</label>
-                        <input type="email" placeholder="email@ejemplo.com" class="form-input" required>
+                        <label class="form-label required">Nombre Completo</label>
+                        <input type="text" placeholder="Ej: Juan Pérez" class="form-input" required>
                     </div>
                 </div>
 
-                <div id="extraFields">
+                <div id="extraFields" class="space-y-4">
                     <!-- Dinámicamente se añadirán campos aquí -->
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold mb-1">Mensaje o detalles adicionales</label>
-                    <textarea placeholder="Cuéntanos más sobre lo que necesitas..." class="form-input h-24"></textarea>
+                <div id="contactFields">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label required">Teléfono o Email</label>
+                            <input type="text" placeholder="Contacto" class="form-input" required>
+                        </div>
+                        <div id="cpFieldContainer">
+                            <label class="form-label">Código Postal</label>
+                            <input type="text" placeholder="08191" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="obsField">
+                    <label class="form-label">Observaciones</label>
+                    <textarea placeholder="Detalles adicionales..." class="form-input h-20"></textarea>
+                </div>
+
+                <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                    <p>Se aplica nuestra <a href="#" class="text-blue-600 underline">Política de privacidad</a>.</p>
+                    <p class="mt-1 font-medium text-slate-400">Atención: Los campos marcados con * son obligatorios.</p>
                 </div>
 
                 <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-md">
                     Enviar Solicitud
                 </button>
-                <p class="text-[10px] text-center text-slate-400">Al enviar aceptas nuestra política de protección de datos.</p>
             </form>
         </div>
     </div>
@@ -354,34 +376,82 @@
             extraFields.innerHTML = ''; // Limpiar campos previos
             modal.style.display = 'flex';
 
-            switch(type) {
-                case 'auto':
-                    title.innerText = 'Presupuesto Auto/Moto';
-                    extraFields.innerHTML = `
-                        <label class="block text-sm font-semibold mb-1">Matrícula o Modelo</label>
-                        <input type="text" placeholder="Ej: 1234ABC o VW Golf" class="form-input">
-                        <label class="block text-sm font-semibold mb-1">Fecha de nacimiento</label>
-                        <input type="date" class="form-input">
-                    `;
-                    break;
-                case 'hogar':
-                    title.innerText = 'Presupuesto Hogar';
-                    extraFields.innerHTML = `
-                        <label class="block text-sm font-semibold mb-1">Código Postal</label>
-                        <input type="text" placeholder="08191" class="form-input">
-                        <label class="block text-sm font-semibold mb-1">Metros cuadrados aprox.</label>
-                        <input type="number" placeholder="90" class="form-input">
-                    `;
-                    break;
-                case 'alquiler':
-                    title.innerText = 'Seguro Impago Alquiler';
-                    extraFields.innerHTML = `
-                        <label class="block text-sm font-semibold mb-1">Renta mensual (€)</label>
-                        <input type="number" placeholder="800" class="form-input">
-                    `;
-                    break;
-                default:
-                    title.innerText = 'Solicitar Información';
+            if (type === 'auto') {
+                title.innerText = 'Presupuesto de Auto';
+                extraFields.innerHTML = `
+                    <div class="border-t border-slate-100 pt-4">
+                        <p class="text-xs font-bold text-blue-600 uppercase mb-3">Información del Vehículo</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label required">Matrícula</label>
+                                <input type="text" placeholder="1234ABC" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Garantías a consultar</label>
+                                <select class="form-input text-xs">
+                                    <option>Terceros con lunas y grúa</option>
+                                    <option>Terceros con lunas, grúa, robo e incendio</option>
+                                    <option>Todo riesgo con franquicia</option>
+                                    <option>Todo riesgo sin franquicia</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4">
+                        <p class="text-xs font-bold text-blue-600 uppercase mb-3">Información del Conductor</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label required">DNI</label>
+                                <input type="text" placeholder="12345678X" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label required">Fecha Nacimiento</label>
+                                <input type="date" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label required">Fecha Carnet</label>
+                                <input type="date" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Bonificación</label>
+                                <input type="text" placeholder="%" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4">
+                        <p class="text-xs font-bold text-blue-600 uppercase mb-3">Seguro Anterior</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label">Nombre Compañía</label>
+                                <input type="text" placeholder="Cía anterior" class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Nº de Póliza</label>
+                                <input type="text" placeholder="Póliza" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'hogar') {
+                title.innerText = 'Presupuesto de Hogar';
+                extraFields.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label required">Metros cuadrados</label>
+                            <input type="number" placeholder="90" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Año de construcción</label>
+                            <input type="number" placeholder="2005" class="form-input">
+                        </div>
+                    </div>
+                `;
+            } else {
+                title.innerText = 'Solicitar Información';
             }
         }
 
@@ -389,7 +459,6 @@
             document.getElementById('quoteModal').style.display = 'none';
         }
 
-        // Cerrar al hacer clic fuera del contenido
         window.onclick = function(event) {
             const modal = document.getElementById('quoteModal');
             if (event.target == modal) {
@@ -397,7 +466,6 @@
             }
         }
 
-        // Manejo del envío del formulario (Simulado)
         document.getElementById('insuranceForm').onsubmit = function(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button');
