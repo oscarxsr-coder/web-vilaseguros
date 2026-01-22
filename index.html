@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordi Vila Seguros | Correduría de Seguros en Rubí</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/34644010649?text=Hola,%20me%20gustaría%20solicitar%20un%20presupuesto%20de%20seguro." target="_blank" class="whatsapp-btn shadow-lg">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="glass-header sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-800 text-white p-2 rounded-lg">
+                    <i class="fas fa-shield-alt text-xl"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-blue-900 uppercase">Vila Seguros</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
+                <a href="#inicio" class="hover:text-blue-600 transition">Inicio</a>
+                <a href="#seguros" class="hover:text-blue-600 transition">Seguros</a>
+                <a href="#nosotros" class="hover:text-blue-600 transition">Nosotros</a>
+                <a href="#contacto" class="hover:text-blue-600 transition">Contacto</a>
+            </div>
+            <a href="#contacto" class="bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm">
+                Pedir Presupuesto
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient text-white py-20 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                    Asegura tu tranquilidad con Jordi Vila Seguros
+                </h1>
+                <p class="text-lg text-blue-10 text-opacity-90 mb-8 max-w-lg">
+                    Mediadores de confianza en Rubí y Barcelona. Ofrecemos asesoramiento personalizado para que pagues solo por lo que realmente necesitas.
+                </p>
+                <div class="flex space-x-4">
+                    <button onclick="openModal('general')" class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition">
+                        Calcular Precio
+                    </button>
+                    <a href="tel:936997833" class="border border-white border-opacity-30 px-8 py-3 rounded-full font-bold hover:bg-white hover:bg-opacity-10 transition">
+                        <i class="fas fa-phone mr-2"></i> 936 997 833
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="bg-white p-4 rounded-3xl shadow-2xl relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600" alt="Vila Seguros Asesoramiento" class="rounded-2xl transition duration-500 group-hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="seguros" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Nuestros Seguros</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto"></div>
+                <p class="text-slate-500 mt-4">Soluciones a medida para cada etapa de tu vida y negocio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Auto -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('auto')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-car"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Auto / Moto</h3>
+                    <p class="text-sm text-slate-500 mb-4">El mejor seguro de coche al mejor precio, con coberturas completas.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Hogar -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('hogar')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-home"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Hogar</h3>
+                    <p class="text-sm text-slate-500 mb-4">Seguro de hogar económico con garantías amplias para tu vivienda.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Salud -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('salud')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Salud</h3>
+                    <p class="text-sm text-slate-500 mb-4">Acceso a los mejores especialistas y centros médicos sin esperas.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Comercio -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('pyme')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-store"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Pyme y Comercio</h3>
+                    <p class="text-sm text-slate-500 mb-4">Protegemos tu negocio local con pólizas personalizadas.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Alquiler -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('alquiler')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-key"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Prot. Alquiler</h3>
+                    <p class="text-sm text-slate-500 mb-4">Asegúrate el pago de las rentas y defensa jurídica ante impagos.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Vida -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('vida')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-user-shield"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Vida</h3>
+                    <p class="text-sm text-slate-500 mb-4">Tranquilidad para el futuro de tu familia con las mejores primas.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Comunidad -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('comunidad')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-building"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Comunidades</h3>
+                    <p class="text-sm text-slate-500 mb-4">Gestión integral para edificios y fincas en régimen de comunidad.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+
+                <!-- Decesos -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover transition cursor-pointer border border-transparent hover:border-blue-100" onclick="openModal('decesos')">
+                    <div class="text-blue-600 mb-4 text-3xl"><i class="fas fa-umbrella"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Decesos</h3>
+                    <p class="text-sm text-slate-500 mb-4">Soporte completo y familiar en los momentos más difíciles.</p>
+                    <span class="text-blue-600 font-semibold text-sm">Pedir presupuesto →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="nosotros" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-blue-600 font-bold tracking-widest uppercase text-xs">Nosotros</span>
+                <h2 class="text-4xl font-bold mt-4 mb-6">Más de 20 años protegiendo a familias en Rubí</h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    Jordi Vila Associats SL no es solo una correduría; somos tus vecinos. Entendemos las necesidades locales y trabajamos con las principales aseguradoras del país para encontrarte la póliza perfecta.
+                </p>
+                <ul class="space-y-4 text-slate-700">
+                    <li class="flex items-center"><i class="fas fa-check-circle text-blue-600 mr-3"></i> Trato directo y sin contestadores automáticos.</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle text-blue-600 mr-3"></i> Tramitación rápida de siniestros.</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle text-blue-600 mr-3"></i> Estudios gratuitos de tus pólizas actuales.</li>
+                </ul>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1454165833767-027ffea70288?auto=format&fit=crop&q=80&w=800" class="rounded-3xl shadow-xl shadow-blue-100" alt="Profesionalidad">
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hidden md:block">
+                    <p class="text-3xl font-bold text-blue-600">+1000</p>
+                    <p class="text-sm text-slate-500">Clientes satisfechos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contacto" class="bg-slate-900 text-white pt-20 pb-10">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 border-b border-slate-800 pb-12 mb-10">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center space-x-2 mb-6">
+                    <i class="fas fa-shield-alt text-2xl text-blue-400"></i>
+                    <span class="text-xl font-bold tracking-tight uppercase">Vila Seguros</span>
+                </div>
+                <p class="text-slate-400 mb-6 max-w-sm">
+                    Tu mediador de confianza en Barcelona y Rubí. Asesoramiento honesto y profesional.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Contacto</h4>
+                <ul class="text-slate-400 space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                        C/ Marconi, 1, 08191 - Rubí (BCN)
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone mr-3 text-blue-400"></i>
+                        936 997 833
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                        info@vilaseguros.com
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Horario</h4>
+                <ul class="text-slate-400 space-y-2">
+                    <li>Lunes a Jueves:</li>
+                    <li class="text-white">9:00 - 14:00 | 16:00 - 19:00</li>
+                    <li class="mt-4">Viernes:</li>
+                    <li class="text-white">8:30 - 14:30</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 text-center text-slate-500 text-sm">
+            <p>&copy; 2024 Jordi Vila Seguros. Todos los derechos reservados. <a href="#" class="underline">Aviso Legal</a> | <a href="#" class="underline">Privacidad</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal Form -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-content relative animate-in fade-in duration-300">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div id="modal-header" class="mb-6">
+                <h3 class="text-2xl font-bold text-slate-800" id="modalTitle">Solicitar Presupuesto</h3>
+                <p class="text-slate-500 text-sm">Completa los datos y te contactaremos en menos de 24h.</p>
+            </div>
+            
+            <form id="insuranceForm" class="space-y-4">
+                <input type="hidden" id="insuranceType" name="type" value="general">
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Nombre Completo</label>
+                    <input type="text" placeholder="Ej: Juan Pérez" class="form-input" required>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Teléfono</label>
+                        <input type="tel" placeholder="600 000 000" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <input type="email" placeholder="email@ejemplo.com" class="form-input" required>
+                    </div>
+                </div>
+
+                <div id="extraFields">
+                    <!-- Dinámicamente se añadirán campos aquí -->
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Mensaje o detalles adicionales</label>
+                    <textarea placeholder="Cuéntanos más sobre lo que necesitas..." class="form-input h-24"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-md">
+                    Enviar Solicitud
+                </button>
+                <p class="text-[10px] text-center text-slate-400">Al enviar aceptas nuestra política de protección de datos.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById('quoteModal');
+            const title = document.getElementById('modalTitle');
+            const extraFields = document.getElementById('extraFields');
+            const typeInput = document.getElementById('insuranceType');
+            
+            typeInput.value = type;
+            extraFields.innerHTML = ''; // Limpiar campos previos
+            modal.style.display = 'flex';
+
+            switch(type) {
+                case 'auto':
+                    title.innerText = 'Presupuesto Auto/Moto';
+                    extraFields.innerHTML = `
+                        <label class="block text-sm font-semibold mb-1">Matrícula o Modelo</label>
+                        <input type="text" placeholder="Ej: 1234ABC o VW Golf" class="form-input">
+                        <label class="block text-sm font-semibold mb-1">Fecha de nacimiento</label>
+                        <input type="date" class="form-input">
+                    `;
+                    break;
+                case 'hogar':
+                    title.innerText = 'Presupuesto Hogar';
+                    extraFields.innerHTML = `
+                        <label class="block text-sm font-semibold mb-1">Código Postal</label>
+                        <input type="text" placeholder="08191" class="form-input">
+                        <label class="block text-sm font-semibold mb-1">Metros cuadrados aprox.</label>
+                        <input type="number" placeholder="90" class="form-input">
+                    `;
+                    break;
+                case 'alquiler':
+                    title.innerText = 'Seguro Impago Alquiler';
+                    extraFields.innerHTML = `
+                        <label class="block text-sm font-semibold mb-1">Renta mensual (€)</label>
+                        <input type="number" placeholder="800" class="form-input">
+                    `;
+                    break;
+                default:
+                    title.innerText = 'Solicitar Información';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('quoteModal').style.display = 'none';
+        }
+
+        // Cerrar al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modal = document.getElementById('quoteModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Manejo del envío del formulario (Simulado)
+        document.getElementById('insuranceForm').onsubmit = function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Enviando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('¡Solicitud recibida correctamente! Nos pondremos en contacto contigo pronto.');
+                btn.innerText = originalText;
+                btn.disabled = false;
+                closeModal();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
